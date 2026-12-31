@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Threads and Trinkets Co.</title>
+<meta name="description" content="Laliguras earrings and other handmade clay jewellery from Bhaktapur, delivered all over Nepal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2540">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Threads and Trinkets Co.">
+<meta property="og:description" content="Laliguras earrings and other handmade clay jewellery from Bhaktapur, delivered all over Nepal.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/field.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="img/fieldm.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni.woff2" crossorigin>
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;font-style:italic;src:url(fonts/bodoni-italic.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Fig;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--wine:#0b2540;--soft:#4f667b;--red:#d0162c;--blush:#d5eafb;--line:#0b254020;--pad:clamp(20px,4vw,64px);--display:Bodoni,"Bodoni 72",Didot,serif;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:#fff;scroll-padding-top:40px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:#fff;color:var(--wine);font:400 16px/1.55 Fig,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:560;font-variation-settings:'opsz' 26;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,3.9vw,58px)}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:99px;background:var(--wine);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .25s,transform .2s}
+.btn:hover{background:var(--red)}.btn:active{transform:scale(.97)}
+.skip{position:absolute;left:-999px;z-index:99;background:#fff;padding:12px 18px}.skip:focus{left:12px;top:12px}
+.plus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--wine);color:#fff;flex:none;transition:background .25s,transform .25s var(--ease)}.plus:hover{background:var(--red);transform:rotate(90deg)}.plus.ok{background:#1d6b40;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);pointer-events:none}header>*{pointer-events:auto}
+.logo{display:flex;align-items:center;min-height:54px;color:#fff;text-decoration:none;white-space:nowrap;font:600 clamp(23px,2vw,30px)/1 var(--display);font-variation-settings:'opsz' 22;letter-spacing:-.02em;text-shadow:0 1px 18px #06264a66;border-radius:99px;transition:background .4s,color .4s,padding .4s var(--ease),box-shadow .4s}
+header::before{content:"";position:absolute;z-index:-1;inset:10px clamp(12px,2vw,32px);border-radius:99px;background:#fff;box-shadow:0 10px 34px #0b254024,inset 0 0 0 1px #0b254012;opacity:0;transform:translateY(-14px);transition:opacity .35s,transform .45s var(--ease)}header.on::before{opacity:1;transform:none}
+header.on .logo{color:var(--wine);text-shadow:none}header.on .logo:hover{color:var(--red)}
+.pill{display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;color:#fff;background:#ffffff26;box-shadow:inset 0 0 0 1px #ffffff59;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);transition:background .4s,color .4s,box-shadow .4s}
+header.on .pill{background:none;color:var(--wine);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.pill a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;transition:background .25s}.pill a:hover{background:#ffffff33}header.on .pill a:hover{background:var(--blush)}
+.bagbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 17px;border-radius:99px;background:#fff;color:var(--wine);font-size:15px;font-weight:600;transition:background .25s,color .25s}.bagbtn:hover{background:var(--red);color:#fff}header.on .bagbtn{background:var(--wine);color:#fff}header.on .bagbtn:hover{background:var(--red)}
+.bagbtn b{min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:var(--red);color:#fff;font-size:12px;line-height:21px;text-align:center}.bagbtn b:empty{display:none}
+.bump{animation:bump .45s var(--ease)}@keyframes bump{40%{transform:scale(1.12)}}
+@media(max-width:640px){header{padding-block:12px}.logo{font-size:19px;line-height:1;white-space:normal;width:min-content}.logo>span>span{display:block;white-space:nowrap}header{padding-inline:22px 14px}header::before{inset:7px 8px;border-radius:26px}.pill a{padding:0 12px}.pill a.c{display:none}.bagbtn{padding:0 14px}}
+@media(max-width:379px){.pill a[href="#custom"]{display:none}}
+</style>
+<header><a class="logo" href="#top" aria-label="Threads and Trinkets, back to top"><span>Threads <span>&amp; Trinkets</span></span></a>
+<nav class="pill" aria-label="Main"><a href="#shop">Shop</a><a href="#custom">Custom</a><a class="c" href="#made">How it works</a>
+<button class="bagbtn" aria-label="Open your bag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.500 8h15l1 12.500h-17zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>Bag<b></b></button></nav></header>
+
+<main>
+<style>
+.film{height:380svh}
+.film>div{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--wine);color:#fff}
+.sc{position:absolute;inset:0;overflow:hidden;will-change:clip-path}.sc img{width:100%;height:100%;object-fit:cover}
+.sc picture{display:block;width:100%;height:100%}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b050aa6,#1b050a4d 36%,transparent 58%),linear-gradient(0deg,#1b050a80,transparent 30%),linear-gradient(180deg,#1b050a66,transparent 16%);opacity:var(--k,1)}
+.cap{position:absolute;left:var(--pad);bottom:clamp(48px,9svh,96px);width:min(620px,48vw)}
+.cap h2{font-size:clamp(44px,5.800vw,88px);line-height:1;letter-spacing:-.03em}.cap p{margin-top:18px;font-size:18px;max-width:27em}
+.hi{left:0;right:0;bottom:auto;top:44.500%;width:min(760px,62vw);margin:auto;text-align:center;translate:0 -52%}
+.hi h1{font-style:italic;font-weight:480;font-size:clamp(56px,7.600vw,122px);line-height:.92;letter-spacing:-.045em;text-shadow:0 2px 30px #06264a80}
+.hi p{margin:22px auto 0;font-size:18px;max-width:30em;text-shadow:0 1px 12px #06264ab3}
+.new{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;padding:5px 16px 5px 5px;border-radius:99px;font-size:15px;color:#fff}.new b{padding:5px 12px;border-radius:99px;background:#fff;color:var(--wine);font-weight:600;font-size:14px}
+.glass{background:#ffffff26;box-shadow:inset 0 0 0 1px #ffffff66;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hi nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}.hi .btn{background:#fff;color:var(--wine)}.hi .btn.glass{background:#ffffff26;color:#fff}.hi .btn:hover{background:var(--red);color:#fff}
+.sc:first-child::after{background:radial-gradient(ellipse 50% 52% at 50% 52%,#06264a80,transparent 80%),linear-gradient(0deg,#0a2410a6,transparent 26%)}
+.fl{position:absolute;border:0;color:#fff;will-change:transform}.fl img{height:100%;width:auto;filter:drop-shadow(0 24px 22px #1b050a80);animation:bob 6s ease-in-out infinite alternate}.fl:nth-of-type(2) img{animation-duration:7.500s;animation-delay:-3s}.fl:nth-of-type(3) img{animation-duration:5s;animation-delay:-1.500s}@keyframes bob{from{transform:translateY(-9px) rotate(-2.500deg)}to{transform:translateY(11px) rotate(3deg)}}
+.fl span{position:absolute;left:50%;bottom:-20px;translate:-50% 0;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:500;transition:background .25s,color .25s}.fl:hover span{background:#fff;color:var(--wine)}
+.fl.a{left:4.500vw;top:25%;height:min(38svh,25vw)}.fl.b{right:6vw;top:17%;height:min(30svh,20vw)}.fl.d{right:11vw;bottom:15%;height:min(25svh,17vw)}.fl.d span{bottom:-42px}
+.kinds{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:clamp(20px,4vw,64px);font:italic 480 clamp(19px,1.700vw,26px)/1 var(--display);opacity:.92}
+.cap~.cap{visibility:hidden}
+@media(min-width:821px){.cap.rt{left:auto;right:var(--pad);width:min(560px,42vw)}.sc:nth-of-type(3)::after{background:linear-gradient(270deg,#1b050aa6,#1b050a59 38%,transparent 62%),linear-gradient(180deg,#1b050a66,transparent 16%)}}
+@media(max-width:820px){.cap{width:auto;right:var(--pad);bottom:auto;top:92px}.cap h2{font-size:clamp(42px,11.800vw,76px)}.cap p{font-size:16px;margin-top:14px}.hi{left:var(--pad);top:clamp(88px,12svh,120px);translate:none}.hi h1{font-size:clamp(50px,16vw,104px)}.hi nav{margin-top:20px}.hi .btn{min-height:46px;padding:0 20px}.new{margin-bottom:16px;font-size:14px}.fl span{font-size:13px;padding:7px 11px;bottom:-18px}.fl.a{left:4vw;top:auto;bottom:11%;height:21svh}.fl.b{right:7vw;top:auto;bottom:24%;height:17svh}.fl.d{right:14vw;bottom:7%;height:13svh}.fl.d span,.kinds{display:none}.sc:first-child::after{background:linear-gradient(180deg,#06264a66,#06264a66 40%,transparent 62%),linear-gradient(0deg,#0b254080,transparent 26%)}.sc::after{background:linear-gradient(180deg,#1b050ad9 8%,#1b050a8c 36%,transparent 56%)}}
+@media(max-width:820px) and (max-height:740px){.fl.b{display:none}.fl.a{bottom:9%}.fl.d{height:17svh}}
+@media(max-height:520px) and (orientation:landscape){.new,.kinds,.fl.d{display:none}.hi{left:0;right:0;top:84px;width:54vw;translate:none}.hi h1{font-size:clamp(38px,6vw,54px)}.hi p{margin-top:14px;font-size:15px;max-width:21em}.cap h2{font-size:clamp(38px,6vw,54px)}.hi nav{margin-top:18px}.hi .btn{min-height:46px;padding:0 20px}.fl.a{left:4vw;top:30%;bottom:auto;height:32svh}.fl.b{display:block;right:5vw;top:28%;bottom:auto;height:30svh}}
+</style>
+<section class="film" id="top" aria-label="Laliguras jewellery"><div>
+ <div class="sc"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/fieldm.webp"><img src="img/field.webp" alt="" fetchpriority="high"></picture></div>
+ <div class="sc"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero2m.webp"><img src="img/hero2.webp" alt="A tray filled with red clay Laliguras flowers"></picture></div>
+ <div class="sc"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero3m.webp"><img src="img/hero3.webp" alt="Pearl mala with a Laliguras pendant worn over a green sari"></picture></div>
+ <div class="cap hi"><div class="new glass"><b>New</b>White gurans are here</div><h1>Laliguras, made to wear</h1><p>Nepal’s national flower as earrings, brooches and malas, shaped by hand in Bhaktapur.</p><nav aria-label="Start"><a class="btn" href="#looks">Shop the pieces <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 11.500l7-7M6 4.500h5.500V10"/></svg></a><a class="btn glass" href="#custom">Design your own</a></nav></div>
+ <div class="floats"><button class="fl a" type="button" data-view="earrings"><img src="img/cut-lali.webp" alt=""><span class="glass">Laliguras earrings</span></button><button class="fl b" type="button" data-view="sunflower"><img src="img/cut-sun.webp" alt=""><span class="glass">Sunflower drops</span></button><button class="fl d" type="button" data-view="momo"><img src="img/cut-momo.webp" alt=""><span class="glass">Momo earrings</span></button></div>
+ <div class="kinds" aria-hidden="true"><span>Earrings</span><span>Studs</span><span>Malas</span><span>Brooches</span><span>Hair combs</span></div>
+ <div class="cap"><h2>Petal by petal, by hand</h2><p>Polymer clay, shaped in small batches and light enough to wear all day.</p></div>
+ <div class="cap rt"><h2>For saris, denim and every day between</h2><p>Pearl malas, studs and drops that go with what you already own.</p></div>
+</div></section>
+
+<style>
+.looks{--g:#cde6fb;--w:#a0cdf2;position:relative;min-height:max(100svh,680px);background:var(--g);transition:background .8s var(--ease);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,372px);grid-template-rows:auto 1fr auto;gap:20px;padding:112px var(--pad) 40px;touch-action:pan-y}
+.word{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font:800 26vw/.8 var(--display);letter-spacing:-.05em;color:var(--w);white-space:nowrap;transition:color .8s;pointer-events:none;user-select:none}
+.piece{grid-template:100%/100%;position:absolute;left:41%;top:52%;width:min(43vw,66svh);height:min(66svh,620px);transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}.piece img{max-width:100%;max-height:100%;filter:drop-shadow(0 26px 22px #0b254038)}
+.lh{position:relative;grid-column:1;grid-row:1;max-width:330px}.lh h2{font-size:clamp(36px,4.200vw,62px)}.lh p{margin-top:12px}
+.rows{position:relative;grid-column:2;grid-row:1/3;display:grid;gap:10px;align-content:start}
+.row{display:flex;align-items:center;gap:14px;padding:9px 12px 9px 9px;background:#ffffffc9;border-radius:16px;backdrop-filter:blur(8px)}.row img{width:64px;height:64px;object-fit:cover;border-radius:10px}.row>button:first-child{display:flex;align-items:center;gap:14px;flex:1;text-align:left}.row b{display:block;font-weight:600;line-height:1.25}.row i{font-style:normal;font-size:14px;color:var(--soft)}
+.sum{position:relative;grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--wine);color:#fff;border-radius:18px;padding:16px 16px 16px 20px}.sum b{display:block;font:500 25px/1.1 var(--display)}.sum span{font-size:14px;color:#c9dff0}.sum .btn{background:#fff;color:var(--wine);min-height:46px;padding:0 20px}.sum .btn:hover{background:var(--red);color:#fff}
+.go{position:relative;grid-column:1;grid-row:3;align-self:end;display:flex;align-items:center;gap:10px}.go button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--wine);display:grid;place-items:center;transition:.25s}.go button:hover{background:var(--wine);color:#fff}.dots{display:flex;align-items:center;gap:6px;margin-left:10px}.go .dots button{width:34px;height:44px;border:0;border-radius:0;display:grid;place-items:center}.go .dots button:hover{background:none}.dots i{display:block;width:100%;height:4px;border-radius:9px;background:#0b254033;overflow:hidden}.dots i::before{content:"";display:block;height:100%;border-radius:9px;background:var(--wine);transform:scaleX(0);transform-origin:left}.dots [aria-current=true] i::before{transform:none}.looks.auto .dots [aria-current=true] i::before{animation:fill var(--t) linear both}.looks.auto.hold .dots i::before{animation-play-state:paused}@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+@media(min-width:901px) and (max-width:1240px){.piece{left:38%;top:56%;width:34vw}}
+@media(max-width:900px){.looks{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px;padding:88px var(--pad) 28px}.lh,.rows,.sum,.go{grid-column:1;grid-row:auto}.lh p{display:none}.piece{position:relative;left:auto;top:auto;transform:none;width:100%;height:min(36svh,340px);grid-row:2}.word{top:calc(84px + min(24svh,220px));font-size:29vw}.go{position:absolute;left:12px;right:12px;top:calc(110px + min(18svh,170px));justify-content:space-between;pointer-events:none}.go button{width:44px;height:44px;background:#ffffffd9;border:0;pointer-events:auto}.go .dots,.go .play{display:none}.row img{width:54px;height:54px}.row{padding:7px 10px 7px 7px;gap:10px}.rows{gap:8px}}
+</style>
+<section class="looks" id="looks" aria-roledescription="carousel" aria-label="Pieces to start with" tabindex="-1">
+ <div class="word" aria-hidden="true"></div><div class="piece"></div><div class="lh" aria-live="polite"></div><div class="rows"></div>
+ <div class="go"><button aria-label="Previous"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4m5-5l-5 5 5 5"/></svg></button><button aria-label="Next"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m-5-5l5 5-5 5"/></svg></button><button class="play" aria-label="Pause the slides"></button><div class="dots"></div></div>
+ <div class="sum"></div>
+</section>
+
+<style>
+.shop{padding:clamp(72px,8vw,128px) var(--pad)}.shop>h2{margin-bottom:clamp(26px,3vw,44px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(12px,1.600vw,26px)}
+.item{position:relative}.item .pic{display:block;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--blush)}.item img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.item:hover img{transform:scale(1.05)}
+.item div{display:flex;align-items:center;gap:10px;margin-top:12px}.item div button:first-child{flex:1;text-align:left}.item b{display:block;font-weight:600;line-height:1.3}.item i{font-style:normal;font-size:14px;color:var(--soft)}
+.item .plus{background:none;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--line)}.item .plus:hover{background:var(--wine);color:#fff}.item .plus.ok{background:#1d6b40;color:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item div{align-items:start;gap:4px}.item b{font-size:15px}}
+</style>
+<section class="shop" id="shop"><h2>Every piece</h2><div class="grid"></div></section>
+
+<style>
+.custom{padding:clamp(20px,2vw,32px)}
+.custom form{display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);background:var(--blush);border-radius:clamp(22px,2.400vw,36px);overflow:hidden}
+.show{position:relative;min-height:min(800px,94svh);background:var(--blush);overflow:hidden}.show>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:in .7s var(--ease)}@keyframes in{from{opacity:0;transform:scale(1.060)}}
+.tag{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;max-width:360px;padding:12px 18px 12px 12px;border-radius:20px;background:#ffffffe6;backdrop-filter:blur(10px)}.tag s{width:50px;height:50px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px #0b254026;flex:none;transition:background .3s}.tag b{display:block;font:560 21px/1.200 var(--display);font-variation-settings:'opsz' 20}.tag i{font-style:normal;font-size:14px;color:var(--soft)}
+.pick{padding:clamp(32px,4.600vw,76px);align-self:center}.pick>p{margin-top:12px;max-width:30em}
+fieldset{border:0;padding:0;margin-top:26px}legend{padding:0;font-weight:600;margin-bottom:10px}small.n{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{position:relative;cursor:pointer}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt b{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;font-weight:500;font-size:15px;box-shadow:inset 0 0 0 1.5px #0b254040;transition:.2s}.opt label:hover b{box-shadow:inset 0 0 0 1.5px var(--wine)}.opt :checked+b{background:var(--wine);color:#fff}
+.opt s{display:block;width:44px;height:44px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px #0b254030}.opt :checked+s{box-shadow:0 0 0 3px var(--gap,var(--blush)),0 0 0 5px var(--wine)}.opt :focus-visible+*{outline:2px solid var(--red);outline-offset:4px}
+#o-flower{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#o-flower span{display:block;padding:6px 6px 10px;border-radius:16px;background:#ffffff8c;text-align:center;font-size:14px;font-weight:600;transition:.25s}#o-flower img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;margin-bottom:8px}#o-flower label:hover span{background:#fff}#o-flower :checked+span{background:#fff;box-shadow:0 0 0 2px var(--wine)}
+.pick .btn{margin-top:28px}.pick .btn+small{display:block;margin-top:14px;font-size:14px;color:var(--soft)}.pick small a{color:var(--wine);text-underline-offset:3px}
+@media(max-width:900px){.custom form{grid-template-columns:minmax(0,1fr)}.show{min-height:0;height:88vw}.pick .btn{width:100%}}
+@media(max-width:420px){#o-flower{gap:6px}#o-flower span{font-size:13px;padding:4px 4px 8px;border-radius:13px}#o-flower img{border-radius:10px}}
+</style>
+<section class="custom" id="custom"><form><div class="show"><div class="tag" aria-live="polite"></div></div>
+<div class="pick"><h2>Your colours, made to order</h2><p>Pick a flower, and we show the colours it comes in.</p>
+<fieldset><legend>Flower</legend><div class="opt" id="o-flower"></div></fieldset><fieldset><legend>Colour</legend><div class="opt" id="o-colour"></div></fieldset><fieldset><legend>Wear it as</legend><div class="opt" id="o-piece"></div></fieldset>
+<button class="btn">Add to bag</button><small>Something else in mind? <a data-wa="Hello! I have an idea for a custom piece.">Ask on WhatsApp</a></small></div></form></section>
+
+<style>
+.made{padding:clamp(72px,8vw,128px) var(--pad)}
+.table{position:relative;border-radius:clamp(22px,2.400vw,36px);overflow:hidden;height:min(68svh,640px);background:var(--wine);color:#fff}.table img{width:100%;height:112%;object-fit:cover;object-position:50% 30%;will-change:transform}.table::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1b050ad9,#1b050a33 52%,transparent)}
+.table h2{position:absolute;z-index:1;left:clamp(22px,3.500vw,56px);bottom:clamp(24px,3.500vw,52px);right:22px;font-size:clamp(38px,5.600vw,88px);max-width:9em}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(28px,3.500vw,52px)}.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start}.steps em{grid-row:1/3;font:480 clamp(56px,5.600vw,86px)/.8 var(--display);color:var(--red);min-width:.550em}.steps b{font:560 clamp(22px,1.900vw,28px)/1.150 var(--display);font-variation-settings:'opsz' 22}.steps p{color:var(--soft)}
+footer{position:relative;margin:0 clamp(12px,2vw,32px) clamp(12px,2vw,32px);color:#fff;border-radius:clamp(22px,2.400vw,36px);padding:clamp(32px,4vw,64px) clamp(22px,4.400vw,72px) 22px;overflow:hidden;background:linear-gradient(180deg,#053a7cc7,#053a7ca6 48%,#053a7c1a 72%,#0a2410a6),url(img/field.webp) 50% 30%/cover #1f7fd6}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:36px clamp(36px,6vw,110px);align-items:start;padding-bottom:clamp(110px,15vw,230px)}
+.id{display:flex;align-items:center;gap:18px}.id img{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 3px #ffffff80;flex:none}.id b{display:block;font:560 26px/1.1 var(--display);font-variation-settings:'opsz' 22}.id span{display:block;margin-top:5px;font-size:15px}
+.ft .btn{margin-top:26px;background:#fff;color:var(--wine)}.ft .btn:hover{background:var(--red);color:#fff}
+.ft nav{display:grid;gap:2px}.ft nav b{font:560 21px/1.2 var(--display);font-variation-settings:'opsz' 20;margin-bottom:8px}.ft nav a{text-decoration:none;padding:8px 0;overflow-wrap:anywhere}.ft nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:18px;border-top:1px solid #ffffff4d;font-size:14px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}.table{height:104vw}.ft{grid-template-columns:1fr 1fr;gap:34px 20px;padding-bottom:110px}.ft>div{grid-column:1/-1}}
+@media(min-width:481px) and (max-width:900px){footer{background-size:auto,auto 145%;background-position:0 0,50% 0}}@media(max-width:480px){footer{background:linear-gradient(180deg,#053a7c99,#053a7c80 60%,#053a7c1a 78%,#0a2410b3),url(img/fieldm.webp) 50% 0/auto 128% #1f7fd6}}
+</style>
+<section class="made" id="made"><div class="table"><img src="img/studio.webp" alt="Clay flowers, beads and pliers on a blue craft mat" loading="lazy"><h2>Made at one table in Bhaktapur</h2></div>
+<ol class="steps"><li><em aria-hidden="true">1</em><b>Fill your bag</b><p>Add pieces here and send the list on WhatsApp.</p></li><li><em aria-hidden="true">2</em><b>Get your price</b><p>We reply with the price, delivery charge and how to pay.</p></li><li><em aria-hidden="true">3</em><b>Wear it anywhere in Nepal</b><p>Your order is made, packed and sent by courier.</p></li></ol></section>
+</main>
+<footer><div class="ft"><div><div class="id"><img src="img/logo.webp" alt="" width="92" height="92" loading="lazy"><div><b>Threads &amp; Trinkets Co.</b><span>Tiny details, timeless you</span></div></div><a class="btn" data-wa="Hello! I saw your website.">Chat on WhatsApp <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 11.500l7-7M6 4.500h5.500V10"/></svg></a></div>
+<nav aria-label="Shop"><b>Shop</b><a href="#looks">Favourites</a><a href="#shop">Every piece</a><a href="#custom">Custom orders</a><a href="#made">How it works</a></nav>
+<nav aria-label="Contact"><b>Say hello</b><a data-wa="Hello! I saw your website.">+977 986-1806493</a><a href="mailto:threadsandtrinkets.01@gmail.com">threadsandtrinkets<wbr>.01@gmail.com</a><a href="https://www.instagram.com/the_threadsandtrinkets/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@the_threadsandtrinkets" target="_blank" rel="noopener">TikTok</a></nav></div>
+<div class="end"><span>© 2026 Threads and Trinkets Co.</span><span>Suryabinayak, Bhaktapur. Delivered all over Nepal.</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;background:#fff;color:var(--wine);overscroll-behavior:contain}dialog::backdrop{background:#0b254099}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:2}.x:hover{background:var(--blush)}
+#item{margin:auto;width:min(980px,calc(100vw - 28px));max-height:calc(100svh - 28px);border-radius:22px;overflow:auto}#item[open]{animation:rise .4s var(--ease)}@keyframes rise{from{transform:translateY(24px);opacity:0}}
+#item form{padding:clamp(24px,3.600vw,48px);align-self:center}#item .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#item .in>img{width:100%;height:100%;max-height:620px;aspect-ratio:1/1.100;object-fit:cover}#item h2{font-size:clamp(28px,3vw,42px);padding-right:40px}#item h2+p{margin:12px 0}#item .opt{--gap:#fff}#item .btn{width:100%;margin-top:28px}
+#bag{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100vw)}#bag[open]{animation:slide .45s var(--ease)}@keyframes slide{from{transform:translateX(100%)}}
+#bag>div{height:100%;display:flex;flex-direction:column}#bag h2{font-size:32px;padding:20px 24px 16px}#bag ul{flex:1;overflow:auto;list-style:none;padding:0 24px;border-top:1px solid var(--line)}
+#bag li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}#bag li>img,#bag li>s{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none;background:var(--s)}#bag li>div{flex:1}#bag li b{font-weight:600;display:block;line-height:1.3}#bag li i{font-style:normal;font-size:14px;color:var(--soft)}
+.qty{display:flex;align-items:center;margin-top:6px}.qty button{width:40px;height:36px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:18px}.qty button:hover{background:var(--blush)}.qty span{min-width:36px;text-align:center;font-weight:600}.qty .rm{margin-left:auto;width:auto;box-shadow:none;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:0 4px}.qty .rm:hover{background:none;color:var(--red)}
+.pay{background:var(--wine);color:#fff;padding:20px 24px max(20px,env(safe-area-inset-bottom))}.pay p{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:#c9dff0}.pay p b{flex:none;font:500 24px/1.1 var(--display);color:#fff;white-space:nowrap}.pay .btn{width:100%;margin-top:16px;background:#fff;color:var(--wine)}.pay .btn:hover{background:var(--red);color:#fff}
+.none{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px;border-top:1px solid var(--line)}.none img{width:210px}
+.fly{position:fixed;z-index:60;border-radius:50%;object-fit:cover;pointer-events:none}
+@media(max-width:700px){#item .in{grid-template-columns:minmax(0,1fr)}#item .in>img{height:42svh;aspect-ratio:auto}}
+</style>
+<dialog id="item" aria-labelledby="d-name"></dialog><dialog id="bag" aria-labelledby="b-name"></dialog>
+<script src="js/shop.js"></script>
+</body></html>
